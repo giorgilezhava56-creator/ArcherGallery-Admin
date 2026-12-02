@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Archer9Construction</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                ARCHER<span>9</span>
+                <small>CONSTRUCTION</small>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    Dashboard
+                </a>
+
+                <a href="#photos" class="nav-item">
+                    <i data-lucide="images"></i>
+                    All Photos
+                </a>
+
+                <a href="#upload" class="nav-item">
+                    <i data-lucide="upload"></i>
+                    Upload Photo
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="../index.html" class="nav-item">
+                    <i data-lucide="external-link"></i>
+                    View Website
+                </a>
+
+                <a href="#" class="nav-item logout-btn" id="logoutBtn">
+                    <i data-lucide="log-out"></i>
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="admin-header">
+
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <div>
+                    <span class="header-subtitle">ARCHER9 MANAGEMENT</span>
+                    <h1>Dashboard</h1>
+                </div>
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+
+            <section class="dashboard-section">
+
+                <div class="welcome-section">
+
+                    <div>
+                        <span class="section-label">OVERVIEW</span>
+                        <h2>Welcome back!</h2>
+                        <p>Manage your construction portfolio.</p>
+                    </div>
+
+                    <button class="primary-btn" id="uploadButton">
+                        <i data-lucide="plus"></i>
+                        Upload New Photo
+                    </button>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="images"></i>
+                        </div>
+
+                        <span>Total Photos</span>
+                        <h3 id="totalPhotos">0</h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="layers"></i>
+                        </div>
+
+                        <span>Categories</span>
+                        <h3 id="totalCategories">4</h3>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="calendar-days"></i>
+                        </div>
+
+                        <span>Recent Uploads</span>
+                        <h3 id="recentUploads">0</h3>
+                    </div>
+
+                </div>
+
+
+                <!-- PHOTO MANAGEMENT -->
+
+                <section class="photos-section" id="photos">
+
+                    <div class="section-header">
+
+                        <div>
+                            <span class="section-label">CONTENT MANAGEMENT</span>
+                            <h2>All Photos</h2>
+                        </div>
+
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input
+                                type="text"
+                                id="searchInput"
+                                placeholder="Search photos..."
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <!-- FILTER -->
+
+                    <div class="admin-filters">
+
+                        <select id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option value="Residential">Residential</option>
+                            <option value="Commercial">Commercial</option>
+                            <option value="Interior">Interior</option>
+                            <option value="Exterior">Exterior</option>
+                        </select>
+
+                        <span id="adminPhotoCount">0 Photos</span>
+
+                    </div>
+
+
+                    <!-- TABLE -->
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>PHOTO</th>
+                                    <th>TITLE</th>
+                                    <th>CATEGORY</th>
+                                    <th>DATE</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="adminPhotoList">
+
+                                <!-- JavaScript renders photos here -->
+
+                            </tbody>
+
+                        </table>
+
+                        <div class="empty-state" id="emptyState">
+                            <i data-lucide="image"></i>
+                            <h3>No photos found</h3>
+                            <p>Upload your first project photo.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- UPLOAD / EDIT MODAL -->
+
+    <div class="upload-modal" id="uploadModal">
+
+        <div class="upload-modal-content">
+
+            <div class="modal-header">
+
+                <div>
+                    <span class="section-label">PHOTO MANAGEMENT</span>
+                    <h2 id="formTitle">Upload New Photo</h2>
+                </div>
+
+                <button id="closeModal" class="close-modal" aria-label="Close">
+                    <i data-lucide="x"></i>
+                </button>
+
+            </div>
+
+
+            <form id="photoForm">
+
+                <label for="photoFile">Select Photo</label>
+
+                <div class="upload-area" id="uploadArea">
+
+                    <i data-lucide="cloud-upload"></i>
+
+                    <h3>Choose an image</h3>
+                    <p>Click to select a photo from your device</p>
+
+                    <input
+                        type="file"
+                        id="photoFile"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                </div>
+
+                <div class="image-preview" id="imagePreview">
+                    <img id="previewImage" src="" alt="Selected image">
+                </div>
+
+
+                <label for="photoTitle">Photo Title</label>
+
+                <input
+                    type="text"
+                    id="photoTitle"
+                    placeholder="Enter photo title"
+                    required
+                >
+
+
+                <label for="photoDescription">Description</label>
+
+                <textarea
+                    id="photoDescription"
+                    placeholder="Enter photo description"
+                    rows="4"
+                ></textarea>
+
+
+                <label for="photoCategory">Category</label>
+
+                <select id="photoCategory" required>
+
+                    <option value="">Select category</option>
+                    <option value="Residential">Residential</option>
+                    <option value="Commercial">Commercial</option>
+                    <option value="Interior">Interior</option>
+                    <option value="Exterior">Exterior</option>
+
+                </select>
+
+
+                <div class="modal-actions">
+
+                    <button type="button" class="cancel-btn" id="cancelModal">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save Photo
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+</html>
